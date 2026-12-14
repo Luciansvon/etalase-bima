@@ -136,7 +136,8 @@ export function PortfolioPage() {
               />
               <figcaption>
                 <strong>Bima Chakti Adi Surya</strong>
-                <span>Desain Furnitur · Polifurneka Kendal</span>
+                <span>Mahasiswa Desain Furnitur · Polifurneka Kendal</span>
+                <span className="profile-meta">Ex R&amp;D Pijar Sukma · Anggota FLMPI</span>
               </figcaption>
             </figure>
             <figure className="about-photo-card flmpi-card">

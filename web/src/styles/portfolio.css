@@ -43,12 +43,16 @@
 .about-links { display:flex; flex-wrap:wrap; gap:8px 24px; align-items:center; }
 .about-media-col { display:grid; gap:14px; }
 .about-photo-card { margin:0; border:var(--rule); border-radius:14px; background:#fffdf9; padding:10px 10px 12px; overflow:hidden; }
-.about-photo-card img { width:100%; border-radius:8px; display:block; object-fit:cover; }
-.profile-photo { aspect-ratio:4 / 4.2; max-height:340px; object-position:50% 18%; }
-.flmpi-photo { aspect-ratio:960 / 688; object-position:center; }
+.about-photo-card img { width:100%; height:auto; border-radius:8px; display:block; object-fit:cover; }
 .about-photo-card figcaption { margin-top:10px; padding-inline:4px; display:flex; flex-direction:column; gap:2px; }
 .about-photo-card strong { font-size:.9rem; color:var(--ink-charcoal); line-height:1.25; }
 .about-photo-card span { font-size:.79rem; color:var(--ink-muted); line-height:1.38; }
+.profile-card { display:grid; grid-template-columns:168px 1fr; gap:16px; align-items:center; }
+.profile-card figcaption { margin-top:0; padding-inline:2px; gap:6px; }
+.profile-card strong { font-size:1.02rem; }
+.about-photo-card span.profile-meta { color:var(--accent-orange-aa); font-weight:600; font-size:.77rem; }
+.profile-photo { aspect-ratio:4 / 5; object-position:50% 15%; }
+.flmpi-photo { aspect-ratio:960 / 688; object-position:center; }
 
 .notebook-stage { border-block:var(--rule); padding-block:clamp(30px,4.5vw,56px); }
 .notebook-header { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:flex-end; gap:12px 24px; margin-bottom:18px; }
@@ -102,7 +106,7 @@
   .portal-grid { grid-template-columns:1fr; gap:22px; }
   .portal-media { max-width:560px; margin-inline:auto; }
   .about-stage { grid-template-columns:1fr; gap:24px; }
-  .about-media-col { grid-template-columns:minmax(0,1fr) minmax(0,1.25fr); align-items:start; }
+  .about-media-col { grid-template-columns:1fr; gap:14px; }
   .process h2 { font-size:1.85rem; }
   .contact h2 { font-size:3.8vw; }
 }
@@ -129,7 +133,9 @@
 }
 @media(max-width:580px) {
   .portal-doors,.bio-grid,.about-list,.about-media-col { grid-template-columns:1fr; }
-  .profile-photo { max-height:400px; }
+  .profile-card { grid-template-columns:1fr; gap:10px; }
+  .profile-photo { max-width:280px; margin-inline:auto; }
+  .profile-card figcaption { text-align:center; }
   .process ol { grid-template-columns:1fr 1fr; row-gap:18px; }
   .process-connector { display:none; }
   .notebook-stage h2 { font-size:clamp(1.65rem,7.5vw,2.1rem); }

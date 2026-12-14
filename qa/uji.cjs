@@ -48,8 +48,8 @@ async function run() {
       await l('.profile-photo').scrollIntoViewIfNeeded();
       await l('.flmpi-photo').scrollIntoViewIfNeeded();
       await p.evaluate(async()=>{ await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})) });
-      assert.equal(await l('.profile-photo').evaluate(img=>img.complete&&img.naturalWidth>=600),true);
-      assert.equal(await l('.flmpi-photo').evaluate(img=>img.complete&&img.naturalWidth>=600),true);
+      assert.equal(await l('.profile-photo').evaluate(img=>img.complete&&img.naturalWidth>=600&&Math.abs((img.getBoundingClientRect().width/img.getBoundingClientRect().height)-(img.naturalWidth/img.naturalHeight))<0.04),true);
+      assert.equal(await l('.flmpi-photo').evaluate(img=>img.complete&&img.naturalWidth>=600&&Math.abs((img.getBoundingClientRect().width/img.getBoundingClientRect().height)-(img.naturalWidth/img.naturalHeight))<0.04),true);
       const homeText = await l('main').innerText();
       for (const kw of ['Bima Chakti Adi Surya','Pijar Sukma','FLMPI','bimachaktiadi.s@gmail.com']) {
         assert(homeText.includes(kw),'missing bio keyword: '+kw);
@@ -75,7 +75,7 @@ async function run() {
       }
       await pet();
       check.homeCat=true;
-      if([1200,390,320,820].includes(width)) await photo('home');
+      if([1440,1200,390,320,820].includes(width)) await photo('home');
       if(width===320) assert.equal(await p.evaluate(()=>document.getAnimations().filter(a=>a.effect.target.getAttribute('class')!=='cat-heart').length),0);
       if(width<821) {
         await click('.nav-toggle'); assert(await l('.site-nav').isVisible());
