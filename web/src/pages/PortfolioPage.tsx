@@ -95,7 +95,7 @@ export function PortfolioPage() {
             </p>
             <div className="bio-grid">
               <article className="bio-card">
-                <h3>10 Bulan Divisi R&amp;D · Pijar Sukma Furnitur</h3>
+                <h3>Magang 10 Bulan Divisi R&amp;D · Pijar Sukma Furnitur</h3>
                 <p>Membantu pembuatan model 3D SketchUp untuk pengembangan produk serta mendukung persiapan teknis di studio foto furnitur.</p>
               </article>
               <article className="bio-card">
@@ -137,7 +137,7 @@ export function PortfolioPage() {
               <figcaption>
                 <strong>Bima Chakti Adi Surya</strong>
                 <span>Mahasiswa Desain Furnitur · Polifurneka Kendal</span>
-                <span className="profile-meta">Ex R&amp;D Pijar Sukma · Anggota FLMPI</span>
+                <span className="profile-meta">Magang R&amp;D Pijar Sukma · Anggota FLMPI</span>
               </figcaption>
             </figure>
             <figure className="about-photo-card flmpi-card">
