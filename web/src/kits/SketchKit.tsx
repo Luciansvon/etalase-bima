@@ -28,8 +28,9 @@ export function SectionMark() {
   return (
     <svg className="mark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
       strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
-      <path d="M12 3 20 7.5V16.5L12 21 4 16.5V7.5Z M4 7.5 12 12 20 7.5 M12 12V21" />
-      <circle className="mark-dot" cx="12" cy="12" r="1.7" stroke="none" />
+      <path d="M5.9 14.9 17.4 3.4 20.6 6.6 9.1 18.1" />
+      <path d="M14.4 6.4 17.6 9.6" />
+      <path className="mark-dot" d="M3 21 5.9 14.9 9.1 18.1Z" />
     </svg>
   );
 }
