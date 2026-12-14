@@ -1,0 +1,113 @@
+{
+  "browser": "158.0.8127.108",
+  "checks": [
+    {
+      "width": 1200,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "ids": [
+        "sketchup-mcp",
+        "bom-workshop",
+        "cadops-studio",
+        "ecodraft",
+        "joinery-studio",
+        "pulgin-namer",
+        "palettegen",
+        "stress-test",
+        "sket-cnc",
+        "logic-auditor-v2",
+        "motion-g",
+        "modeling-3d",
+        "ta-modular",
+        "rak-display-demo"
+      ],
+      "searchFiltersSortListModalDeepLink": true,
+      "layout": true
+    },
+    {
+      "width": 390,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "ids": [
+        "sketchup-mcp",
+        "bom-workshop",
+        "cadops-studio",
+        "ecodraft",
+        "joinery-studio",
+        "pulgin-namer",
+        "palettegen",
+        "stress-test",
+        "sket-cnc",
+        "logic-auditor-v2",
+        "motion-g",
+        "modeling-3d",
+        "ta-modular",
+        "rak-display-demo"
+      ],
+      "searchFiltersSortListModalDeepLink": true,
+      "layout": true
+    },
+    {
+      "width": 320,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "ids": [
+        "sketchup-mcp",
+        "bom-workshop",
+        "cadops-studio",
+        "ecodraft",
+        "joinery-studio",
+        "pulgin-namer",
+        "palettegen",
+        "stress-test",
+        "sket-cnc",
+        "logic-auditor-v2",
+        "motion-g",
+        "modeling-3d",
+        "ta-modular",
+        "rak-display-demo"
+      ],
+      "searchFiltersSortListModalDeepLink": true,
+      "layout": true
+    },
+    {
+      "width": 820,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "layout": true
+    },
+    {
+      "width": 1440,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "layout": true
+    },
+    {
+      "width": 1024,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "layout": true
+    },
+    {
+      "width": 768,
+      "homeProjects": 0,
+      "homeCat": true,
+      "lampAndAngle": true,
+      "catalogCat": true,
+      "layout": true
+    }
+  ],
+  "errors": []
+}

@@ -1,0 +1,97 @@
+import { MascotCat } from './MascotCat';
+
+export function BrandMark() {
+  return (
+    <svg
+      width="32"
+      height="32"
+      viewBox="0 0 36 36"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      aria-hidden="true"
+      className="brand-cube-svg"
+    >
+      <polygon
+        points="18,3 31,10.5 31,25.5 18,33 5,25.5 5,10.5"
+        fill="#F4EFE5"
+        stroke="#292C30"
+        strokeWidth="2.4"
+        strokeLinejoin="round"
+      />
+      <path d="M5,10.5 L18,18 L31,10.5 M18,18 V33" stroke="#292C30" strokeWidth="2.2" strokeLinejoin="round" />
+      <circle cx="18" cy="18" r="2.8" fill="#E85D3F" />
+    </svg>
+  );
+}
+
+export function SketchUnderline({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 220 14"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className={`sketch-underline ${className}`.trim()}
+      aria-hidden="true"
+    >
+      <path
+        d="M3 10 C56 4, 148 3, 217 8"
+        stroke="#E85D3F"
+        strokeWidth="3.5"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+}
+
+export function CatalogHeaderIllustration() {
+  return (
+    <svg
+      viewBox="0 0 560 230"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      className="catalog-header-svg"
+      role="img"
+      aria-label="Ilustrasi maskot kucing inventor memeriksa arsip blueprint komponen dan kotak proyek workshop."
+    >
+      {/* Blueprint wall board */}
+      <rect x="196" y="16" width="336" height="196" rx="6" fill="#F9F5EC" stroke="#292C30" strokeWidth="2.2" />
+      {/* Subtle drafting lines */}
+      <g stroke="#292C30" strokeOpacity="0.1" strokeWidth="1">
+        <path d="M196 56 H532 M196 96 H532 M196 136 H532 M196 176 H532" />
+        <path d="M246 16 V212 M296 16 V212 M346 16 V212 M396 16 V212 M446 16 V212 M496 16 V212" />
+      </g>
+
+      {/* Exploded archive module sketch */}
+      <g stroke="#292C30" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        {/* Left frame diagram */}
+        <path d="M242 54 L306 50 L300 116 L246 120 Z" />
+        <path d="M246 120 L318 116 L336 132 L262 136 Z" />
+        <path d="M246 120 L240 176 M262 136 L258 182 M318 116 L316 170 M336 132 L332 178" />
+        {/* Right modular crate diagram */}
+        <rect x="382" y="102" width="112" height="72" rx="3" fill="#EBE4D6" />
+        <line x1="382" y1="138" x2="494" y2="138" />
+        <rect x="424" y="116" width="28" height="6" rx="2" fill="#292C30" />
+        <rect x="424" y="152" width="28" height="6" rx="2" fill="#292C30" />
+        {/* Floating lid above crate */}
+        <polygon points="376,78 498,78 510,88 364,88" fill="#E5D3B3" />
+      </g>
+
+      {/* Dimension callouts */}
+      <g stroke="#E85D3F" strokeWidth="1.5">
+        <path d="M222 54 V176 M217 54 H227 M217 176 H227" />
+        <path d="M240 192 H332 M240 187 V197 M332 187 V197" />
+      </g>
+      <text x="202" y="118" fill="#C13E22" fontFamily="'JetBrains Mono', monospace" fontSize="10">
+        14
+      </text>
+      <text x="266" y="204" fill="#C13E22" fontFamily="'JetBrains Mono', monospace" fontSize="10">
+        ARSIP · V2
+      </text>
+
+      {/* Mascot as archive keeper with clipboard */}
+      <g transform="translate(20, 12) scale(0.92)">
+        <MascotCat pose="inspecting" />
+      </g>
+    </svg>
+  );
+}
