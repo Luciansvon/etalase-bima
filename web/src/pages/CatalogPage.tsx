@@ -17,6 +17,7 @@ import {
 } from '../data/projects';
 import { Artwork } from '../components/Artwork';
 import { CatalogIcon } from '../components/CatalogIcon';
+import { SectionMark } from '../kits/SketchKit';
 
 const labels: Record<ProjectCategory, string> = {
   Plugins: 'Plugin SketchUp', 'AI Skills': 'Skill AI', '3D Modeling': 'Model 3D',
@@ -340,7 +341,7 @@ export function CatalogPage() {
             )}
             <div className="catalog-toolbar">
               <div>
-                <h2 id="results-title" tabIndex={-1}>{showFeatured ? 'Proyek Lainnya' : activeFilters.length ? 'Hasil Pencarian' : 'Semua Proyek'}</h2>
+                <h2 id="results-title" tabIndex={-1}><SectionMark /> {showFeatured ? 'Proyek Lainnya' : activeFilters.length ? 'Hasil Pencarian' : 'Semua Proyek'}</h2>
                 <p className="results-count" role="status" aria-live="polite">
                   {results.length ? `${start + 1}–${Math.min(start + pageSize, results.length)} dari ` : ''}{results.length} proyek
                 </p>

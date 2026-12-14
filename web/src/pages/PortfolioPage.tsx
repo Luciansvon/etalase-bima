@@ -3,7 +3,7 @@ import { ChairStudy } from '../components/ChairStudy';
 import { SiteHeader } from '../components/SiteHeader';
 import { SiteFooter } from '../components/SiteFooter';
 import { Artwork } from '../components/Artwork';
-import { BrandMark } from '../kits/SketchKit';
+import { BrandMark, SectionMark } from '../kits/SketchKit';
 
 const steps = [
   ['idea', 'Ideasi', 'Kenali kebutuhan pengguna.'],
@@ -20,7 +20,7 @@ export function PortfolioPage() {
         <section className="desk" aria-labelledby="hero-title">
           <StudioDesk />
           <div className="intro">
-            <p className="eyebrow">Desain　 /　 Produk　 /　 3D　 /　 AI</p>
+            <p className="eyebrow">Desain <SectionMark /> Produk <SectionMark /> 3D <SectionMark /> AI</p>
             <h1 id="hero-title">Mengubah<br />Ide Menjadi<br /><em>Karya Nyata.</em></h1>
             <p>Saya Bima. Saya merancang furnitur dan membuat plugin SketchUp serta alat bantu AI untuk pekerjaan di studio dan bengkel.</p>
             <div className="actions">
@@ -31,7 +31,7 @@ export function PortfolioPage() {
         </section>
         <div className="spread shell">
           <section className="about" id="tentang">
-            <h2><i>01 /</i> Tentang<br />Saya</h2>
+            <h2><i>01 <SectionMark /></i> Tentang<br />Saya</h2>
             <p>Saya mahasiswa Desain Furnitur yang suka menguji ide lewat sketsa, model 3D, dan prototipe.</p>
             <ul>
               <li>Desain produk &amp; furnitur</li>
@@ -43,12 +43,12 @@ export function PortfolioPage() {
             <Artwork panel="walk" />
           </section>
           <section className="notebook" id="catatan">
-            <h2><i>02 /</i> Catatan Desain</h2>
+            <h2><i>02 <SectionMark /></i> Catatan Desain</h2>
             <ChairStudy />
           </section>
         </div>
         <section className="process shell" id="proses">
-          <h2><i>03 /</i> Proses <br />Berkarya</h2>
+          <h2><i>03 <SectionMark /></i> Proses <br />Berkarya</h2>
           <ol>{steps.map(([art, title, caption]) => (
             <li key={art}><Artwork panel={art} /><strong>{title}</strong><p>{caption}</p></li>
           ))}</ol>

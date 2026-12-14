@@ -24,6 +24,16 @@ export function BrandMark() {
   );
 }
 
+export function SectionMark() {
+  return (
+    <svg className="mark-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+      strokeWidth="1.9" strokeLinejoin="round" strokeLinecap="round" aria-hidden="true">
+      <path d="M12 3 20 7.5V16.5L12 21 4 16.5V7.5Z M4 7.5 12 12 20 7.5 M12 12V21" />
+      <circle className="mark-dot" cx="12" cy="12" r="1.7" stroke="none" />
+    </svg>
+  );
+}
+
 export function SketchUnderline({ className = '' }: { className?: string }) {
   return (
     <svg

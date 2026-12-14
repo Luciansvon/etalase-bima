@@ -46,7 +46,6 @@
 .catalog-toolbar { justify-content:space-between; gap:14px; margin-bottom:18px; }
 .featured + .catalog-toolbar { margin-top:16px; }
 .catalog-toolbar h2 { font-size:clamp(1.9rem,3vw,2.6rem); font-style:italic; scroll-margin-top:18px; }
-.catalog-toolbar h2::before { content:"/ "; color:var(--accent-orange); }
 .results-count { font-size:.83rem; color:var(--ink-muted); margin:3px 0 0 20px; }
 .toolbar-controls { gap:8px; font-size:.83rem; }
 .view-btn { padding:7px; }

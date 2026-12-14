@@ -126,6 +126,18 @@ input:disabled,
   margin-inline: auto;
 }
 
+.mark-icon {
+  display: inline-block;
+  width: .8em;
+  height: .8em;
+  vertical-align: -.06em;
+  margin: 0 .14em;
+}
+
+.mark-dot {
+  fill: var(--accent-orange);
+}
+
 @media (min-width: 768px) {
   .shell {
     width: min(100% - 64px, var(--shell-max));

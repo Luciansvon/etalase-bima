@@ -61,22 +61,18 @@ const PLUGIN_META: Record<
   'bom-workshop': {
     technologies: ['SketchUp Ruby', 'BOM', 'Windows'],
     tags: ['kabinet', 'daftar-potong', 'estimasi', 'rbz'],
-    extraCategories: ['Furniture Design'],
   },
   'cadops-studio': {
     technologies: ['SketchUp Ruby', 'Geometry', 'Windows x64'],
     tags: ['bevel', 'boolean', 'deformasi', 'rbz'],
-    extraCategories: ['3D Modeling'],
   },
   ecodraft: {
     technologies: ['SketchUp Ruby', 'PDF / DXF / SVG', 'Windows x64'],
     tags: ['gambar-kerja', '2d-drafting', 'workshop', 'rbz'],
-    extraCategories: ['Furniture Design'],
   },
   'joinery-studio': {
     technologies: ['SketchUp Ruby', 'DXF', 'Parametric'],
     tags: ['sambungan-kayu', 'joinery', 'furnitur', 'rbz'],
-    extraCategories: ['Furniture Design'],
   },
   'pulgin-namer': {
     technologies: ['SketchUp Ruby', 'Viewport', 'Windows'],
@@ -85,7 +81,6 @@ const PLUGIN_META: Record<
   palettegen: {
     technologies: ['SketchUp Ruby', 'Color 60-30-10', 'Windows'],
     tags: ['palet-warna', 'finishing', 'serat-kayu', 'rbz'],
-    extraCategories: ['Furniture Design'],
   },
   'stress-test': {
     technologies: ['SketchUp Ruby', 'Structural Sim', 'Windows x64'],
@@ -94,7 +89,6 @@ const PLUGIN_META: Record<
   'sket-cnc': {
     technologies: ['SketchUp Ruby', 'DXF / G-code', 'Nesting'],
     tags: ['cnc', 'plywood', 'audit-ditahan'],
-    extraCategories: ['Furniture Design'],
   },
 };
 
@@ -151,46 +145,6 @@ const aiSkillProjects: ProjectItem[] = [
     orderIndex: 10,
   },
   {
-    id: 'motion-g',
-    name: 'Motion-G',
-    primaryCategory: 'Motion Graphics',
-    categories: ['AI Skills', 'Motion Graphics'],
-    projectType: 'Skill AI',
-    status: 'available',
-    platform: 'Workflow Skill',
-    summary: 'Susun storyboard, timing, dan transisi untuk video motion graphic.',
-    details: [
-      'Mulai dari tiga pose utama, tentukan jeda antarpose, lalu cek apakah arah geraknya terbaca tanpa narasi.',
-    ],
-    previewNote: 'Ilustrasi cara pakai, bukan tangkapan layar.',
-    image: '/assets/skills/motion-g.webp',
-    imageAlt: 'Tiga pose layangan biru dengan lintasan gerak dan lembar storyboard.',
-    technologies: ['Storyboard', 'Motion Timing', 'AI Skill'],
-    tags: ['motion-graphics', 'animasi', 'storyboard', 'transisi'],
-    repoUrl: 'https://github.com/Luciansvon/MotionG-skill',
-    orderIndex: 11,
-  },
-  {
-    id: 'modeling-3d',
-    name: 'Modeling 3D',
-    primaryCategory: '3D Modeling',
-    categories: ['AI Skills', '3D Modeling'],
-    projectType: 'Skill AI',
-    status: 'available',
-    platform: 'Three.js / GLB',
-    summary: 'Buat aset Three.js dari referensi, cek bentuknya, lalu ekspor GLB.',
-    details: [
-      'Mulai dari bentuk referensi seperti lentera, cek siluet dan proporsi modelnya sebelum ekspor. Varian dengan rig dan animasi bisa dipakai bila aset membutuhkannya.',
-    ],
-    previewNote: 'Ilustrasi cara pakai, bukan tangkapan layar.',
-    image: '/assets/skills/modeling-3d.webp',
-    imageAlt: 'Lentera dalam tampilan wireframe di samping ilustrasi hasil render.',
-    technologies: ['Three.js', 'GLB Export', 'AI Skill'],
-    tags: ['threejs', 'mesh', 'rigging', 'aset-3d'],
-    repoUrl: 'https://github.com/Luciansvon/ThreeJS-modeling-skill',
-    orderIndex: 12,
-  },
-  {
     id: 'ta-modular',
     name: 'TA Modular Mentor',
     primaryCategory: 'AI Skills',
@@ -212,34 +166,9 @@ const aiSkillProjects: ProjectItem[] = [
   },
 ];
 
-const furnitureProjects: ProjectItem[] = [
-  {
-    id: 'rak-display-demo',
-    name: 'Rak Display Modular (7 Komponen)',
-    primaryCategory: 'Furniture Design',
-    categories: ['Furniture Design', '3D Modeling'],
-    projectType: 'Studi Furnitur & 3D',
-    status: 'available',
-    platform: 'CAD / STEP / GLB',
-    summary: 'Studi rak display bongkar-pasang dengan 7 komponen terpisah, detail sambungan slot, dan model 3D STEP/GLB.',
-    details: [
-      'Model rak ini terdiri dari 7 komponen independen yang diverifikasi jarak sambungannya sebelum produksi.',
-      'Digunakan juga sebagai aset uji exploded-view dan framing kamera pada repositori Etalase Bima.',
-    ],
-    previewNote: 'Render studi konstruksi dari aset rak asli di repositori.',
-    image: '/assets/bangku/rak-utuh.webp',
-    imageAlt: 'Render rak display kayu modular dalam posisi terakit utuh.',
-    technologies: ['CAD / STEP', 'GLB', 'Joinery'],
-    tags: ['furnitur', 'rak-display', 'exploded-view', 'modular'],
-    repoUrl: 'https://github.com/Luciansvon/Etalase-Bima-Web-Audit',
-    orderIndex: 14,
-  },
-];
-
 export const ALL_PROJECTS: ProjectItem[] = [
   ...pluginProjects,
   ...aiSkillProjects,
-  ...furnitureProjects,
 ];
 
 export const CATALOG_CATEGORIES: ProjectCategory[] = [
