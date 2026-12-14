@@ -4,6 +4,7 @@
     {
       "width": 1200,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -18,10 +19,7 @@
         "stress-test",
         "sket-cnc",
         "logic-auditor-v2",
-        "motion-g",
-        "modeling-3d",
-        "ta-modular",
-        "rak-display-demo"
+        "ta-modular"
       ],
       "searchFiltersSortListModalDeepLink": true,
       "layout": true
@@ -29,6 +27,7 @@
     {
       "width": 390,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -43,10 +42,7 @@
         "stress-test",
         "sket-cnc",
         "logic-auditor-v2",
-        "motion-g",
-        "modeling-3d",
-        "ta-modular",
-        "rak-display-demo"
+        "ta-modular"
       ],
       "searchFiltersSortListModalDeepLink": true,
       "layout": true
@@ -54,6 +50,7 @@
     {
       "width": 320,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -68,10 +65,7 @@
         "stress-test",
         "sket-cnc",
         "logic-auditor-v2",
-        "motion-g",
-        "modeling-3d",
-        "ta-modular",
-        "rak-display-demo"
+        "ta-modular"
       ],
       "searchFiltersSortListModalDeepLink": true,
       "layout": true
@@ -79,6 +73,7 @@
     {
       "width": 820,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -87,6 +82,7 @@
     {
       "width": 1440,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -95,6 +91,7 @@
     {
       "width": 1024,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,
@@ -103,6 +100,7 @@
     {
       "width": 768,
       "homeProjects": 0,
+      "homeBio": true,
       "homeCat": true,
       "lampAndAngle": true,
       "catalogCat": true,

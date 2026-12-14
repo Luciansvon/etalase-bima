@@ -23,18 +23,39 @@ async function run() {
         await p.screenshot({path:__dirname+'/'+label+'-'+width+'.png',fullPage:true});
       };
       const overflow = async label=>{
-        const bad = await p.evaluate(()=>[...document.querySelectorAll('main, .header-inner, main button, .project, .actions, main a, .contact, .footer-inner, .catalog-toolbar, .catalog-explorer')].filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left< -1).map(e=>e.className));
+        const bad = await p.evaluate(()=>[...document.querySelectorAll('main, .header-inner, main button, .project, .actions, main a, .contact, .footer-inner, .catalog-toolbar, .catalog-explorer, .portal-door, .bio-card, .about-photo-card')].filter(e=>e.getBoundingClientRect().right>innerWidth+1||e.getBoundingClientRect().left< -1).map(e=>e.className));
         assert.deepEqual(bad,[],label+width+' '+bad.join(','));
+      };
+      const tapCheck = async label=>{
+        const small = await p.evaluate(()=>[...document.querySelectorAll('button:not([disabled]), .btn, .nav-catalog-quick, .cat-btn, .filter-chip, .view-btn, .detail, .pagination button:not([disabled]), .footer-nav a, .angle-preset, .study-toggle, #angle')].filter(el=>{
+          const r=el.getBoundingClientRect();
+          if(r.width===0&&r.height===0) return false;
+          return r.height<43.5;
+        }).map(el=>`${el.tagName}.${String(el.className||'').trim().split(/\s+/)[0]||el.id}:${Math.round(el.getBoundingClientRect().height)}`));
+        assert.deepEqual(small,[],label+width+' small targets: '+small.join(', '));
       };
       const go = path=>p.goto(base+path,{waitUntil:'networkidle'});
       const ids=()=>l('[data-project]').evaluateAll(items=>items.map(i=>i.dataset.project));
       const waitMotion=()=>p.evaluate(()=>Promise.all(document.getAnimations().filter(a=>a.timeline===document.timeline).map(a=>a.finished.catch(()=>{}))));
       await go('/');
       await overflow('home');
-      assert.equal(await l('main a[href="/katalog/"]').count(),1);
+      await tapCheck('home');
+      assert(await l('main a[href="/katalog/"]').count()>=2);
+      assert.equal(await l('#katalog-portal .portal-door').count(),2);
       assert.equal(await l('[data-project], .catalog-cards, dialog, #catalog-search').count(),0);
-      assert.equal(await l('main .art-desk image').evaluate(e=>e.href.baseVal.includes('studio-')),true);
+      assert.equal(await l('main .art-desk image').evaluate(e=>e.href.baseVal.includes('studio-')&&e.href.baseVal.endsWith('.webp')),true);
+      assert.equal(await l('.portal-art').evaluate(img=>img.complete&&img.naturalWidth>=900),true);
+      await l('.profile-photo').scrollIntoViewIfNeeded();
+      await l('.flmpi-photo').scrollIntoViewIfNeeded();
+      await p.evaluate(async()=>{ await Promise.all([...document.images].map(img=>{img.loading='eager';return img.decode()})) });
+      assert.equal(await l('.profile-photo').evaluate(img=>img.complete&&img.naturalWidth>=600),true);
+      assert.equal(await l('.flmpi-photo').evaluate(img=>img.complete&&img.naturalWidth>=600),true);
+      const homeText = await l('main').innerText();
+      for (const kw of ['Bima Chakti Adi Surya','Pijar Sukma','FLMPI','bimachaktiadi.s@gmail.com']) {
+        assert(homeText.includes(kw),'missing bio keyword: '+kw);
+      }
       check.homeProjects=0;
+      check.homeBio=true;
       async function pet() {
         const target = l('.pet-cat');
         if (width === 1200) {
@@ -68,7 +89,8 @@ async function run() {
         assert.notEqual(await l('.beam path').getAttribute('d'),before);
         await p.waitForFunction(()=>getComputedStyle(document.querySelector('.beam')).opacity==='1');
       }
-      await click('.study-toggle');
+      await l('.angle-preset').last().click();
+      assert.equal(await l('output').innerText(),'118°');
       await l('#angle').press('End');
       assert.equal(await l('output').innerText(),'120°');
       assert.equal(await l('.study-sketch g[transform]').getAttribute('transform'),'rotate(30 202 140)');
@@ -77,10 +99,11 @@ async function run() {
       assert.equal(await l('.study-sketch g[transform]').getAttribute('transform'),'rotate(0 202 140)');
       await click('.study-toggle');assert.equal(await l('.study-sketch').count(),0);
       check.lampAndAngle=true;
-      await click('main a[href="/katalog/"]');
+      await l('main a.btn-primary[href="/katalog/"]').first().click();
       await p.waitForURL('**/katalog/');
       await l('.project').first().waitFor(); await p.waitForLoadState('networkidle');
       await overflow('catalog');
+      await tapCheck('catalog');
       await pet();check.catalogCat=true;
       if([1200,390,320,820].includes(width)) {await waitMotion(); await photo('catalog')}
       if([1200,390,320].includes(width)) {
@@ -88,12 +111,10 @@ async function run() {
         await click('.featured .btn');
         assert.equal(await l('dialog h2').innerText(),'SketchUp MCP');
         await p.keyboard.press('Escape');
-        for(let i=2;i<=3;i++) {
-          await click('.pagination button:last-child');
-          await p.waitForFunction(n=>document.querySelector('.pagination [aria-current]').textContent===String(n),i);
-          all.push(...await ids());
-        }
-        assert.equal(all.length,14);assert.equal(new Set(all).size,14);check.ids=all;
+        await click('.pagination button:last-child');
+        await p.waitForFunction(()=>document.querySelector('.pagination [aria-current]').textContent==='2');
+        all.push(...await ids());
+        assert.equal(all.length,11);assert.equal(new Set(all).size,11);check.ids=all;
         await click('.pagination button:first-child');
         await l('#catalog-search').fill('joinery studio');
         assert.deepEqual(await ids(),['joinery-studio']);
@@ -104,10 +125,14 @@ async function run() {
         await l('.filter-chip').last().click();assert.deepEqual(await ids(),['sket-cnc']);
         assert.equal(await l('.project a').count(),0);
         await click('.reset');
-        await l('#filter-type').selectOption('Skill AI');assert.equal((await ids()).length,4);
-        await l('#filter-tech').selectOption('Three.js');assert.deepEqual(await ids(),['modeling-3d']);
+        await l('#filter-type').selectOption('Skill AI');assert.deepEqual(await ids(),['logic-auditor-v2','ta-modular']);
+        await click('.reset');
+        await l('#filter-tech').selectOption('DXF');assert.deepEqual(await ids(),['ecodraft','joinery-studio','sket-cnc']);
         await click('.reset');await l('#filter-tag').selectOption('hub');assert.deepEqual(await ids(),['sketchup-mcp']);
-        await click('.reset');await l('.cat-btn').last().click();assert.equal((await ids()).length,6);
+        await click('.reset');await l('.cat-btn.is-soon').first().click();
+        assert((await l('.catalog-empty h2').innerText()).includes('belum memiliki proyek'));
+        await click('.catalog-empty button');
+        await l('.cat-btn').nth(2).click();assert.equal((await ids()).length,6);
         if(width<900) await click('.mobile-filter-bar');
         await click('.reset');await l('#catalog-sort').selectOption('alpha-asc');
         assert.equal((await ids())[0],'bom-workshop');

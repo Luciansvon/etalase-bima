@@ -1,7 +1,7 @@
 // The two supplied 1199 × 1312 sheets share a coordinate system.
 // Only illustrations are visible. Headings, links and controls are HTML.
-const studio = new URL('../art/studio.png', import.meta.url).href;
-const drawing = new URL('../art/drawing.png', import.meta.url).href;
+const studio = new URL('../art/studio.webp', import.meta.url).href;
+const drawing = new URL('../art/drawing.webp', import.meta.url).href;
 
 const panels = {
   desk: [studio, 378, 51, 821, 476],

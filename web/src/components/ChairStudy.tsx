@@ -34,12 +34,32 @@ export function ChairStudy() {
       <figcaption>
         <p className="eyebrow">Studi bentuk</p>
         <h3>Sudut yang nyaman</h3>
-        <p>Geser untuk melihat bagaimana kemiringan sandaran mengubah bentuk kursi.</p>
+        <p>Geser pengatur atau pilih sudut untuk melihat perubahan kemiringan sandaran pada sketsa kursi.</p>
+        <div className="angle-presets" role="group" aria-label="Preset sudut sandaran">
+          {(
+            [
+              [95, 'Tegak'],
+              [105, 'Santai'],
+              [118, 'Rebah'],
+            ] as const
+          ).map(([preset, tag]) => (
+            <button
+              key={preset}
+              type="button"
+              className={`angle-preset ${angle === preset ? 'is-active' : ''}`}
+              aria-pressed={angle === preset}
+              onClick={() => setAngle(preset)}
+            >
+              {preset}° {tag}
+            </button>
+          ))}
+        </div>
         <label className="angle-label" htmlFor="angle">Sudut sandaran <output>{angle ?? 105}°</output></label>
         <input id="angle" type="range" min="90" max="120" value={angle ?? 105} aria-valuetext={`${angle ?? 105} derajat`}
           onChange={e => setAngle(e.target.valueAsNumber)} onPointerDown={() => setAngle(angle ?? 105)} />
+        <p className="angle-note">Sudut 90° sampai 120° adalah simulasi garis sketsa kursi, bukan klaim uji ergonomi.</p>
         <button className="study-toggle" type="button" onClick={() => setAngle(angle === null ? 105 : null)}>
-          {angle === null ? 'Lihat sketsa →' : '← Kembali ke foto'}
+          {angle === null ? 'Lihat sketsa' : 'Kembali ke foto'}
         </button>
       </figcaption>
     </figure>

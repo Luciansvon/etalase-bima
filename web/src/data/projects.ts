@@ -67,7 +67,7 @@ const PLUGIN_META: Record<
     tags: ['bevel', 'boolean', 'deformasi', 'rbz'],
   },
   ecodraft: {
-    technologies: ['SketchUp Ruby', 'PDF / DXF / SVG', 'Windows x64'],
+    technologies: ['SketchUp Ruby', 'PDF', 'DXF', 'SVG', 'Windows x64'],
     tags: ['gambar-kerja', '2d-drafting', 'workshop', 'rbz'],
   },
   'joinery-studio': {
@@ -87,7 +87,7 @@ const PLUGIN_META: Record<
     tags: ['tegangan', 'lendutan', 'analisis', 'rbz'],
   },
   'sket-cnc': {
-    technologies: ['SketchUp Ruby', 'DXF / G-code', 'Nesting'],
+    technologies: ['SketchUp Ruby', 'DXF', 'G-code', 'Nesting'],
     tags: ['cnc', 'plywood', 'audit-ditahan'],
   },
 };
@@ -130,7 +130,7 @@ const aiSkillProjects: ProjectItem[] = [
     categories: ['AI Skills'],
     projectType: 'Skill AI',
     status: 'available',
-    platform: 'Edisi Web / Markdown',
+    platform: 'Edisi Web · Markdown',
     summary: 'Audit klaim, asumsi, dan skenario gagal dari beberapa sudut pandang.',
     details: [
       'Skill ini dibuat supaya hasil audit bisa ditelusuri: mana yang sudah terbukti, mana yang baru dugaan, dan tes apa yang bisa membedakannya.',
@@ -151,7 +151,7 @@ const aiSkillProjects: ProjectItem[] = [
     categories: ['AI Skills'],
     projectType: 'Skill AI',
     status: 'available',
-    platform: 'Akademik / Skripsi',
+    platform: 'Akademik · Skripsi',
     summary: 'Susun judul, rumusan masalah, dan metode yang saling nyambung.',
     details: [
       'Sebelum menulis Bab I, cek apakah pertanyaan riset bisa dijawab dengan data yang benar-benar bisa dikumpulkan.',
@@ -183,11 +183,9 @@ export const ALL_TECHNOLOGIES: string[] = Array.from(
   new Set(ALL_PROJECTS.flatMap((p) => p.technologies))
 ).sort((a, b) => a.localeCompare(b, 'id'));
 
-export const ALL_PROJECT_TYPES: ProjectItem['projectType'][] = [
-  'Plugin SketchUp',
-  'Skill AI',
-  'Studi Furnitur & 3D',
-];
+export const ALL_PROJECT_TYPES: ProjectItem['projectType'][] = Array.from(
+  new Set(ALL_PROJECTS.map((p) => p.projectType))
+);
 
 export const ALL_TAGS: string[] = Array.from(
   new Set(ALL_PROJECTS.flatMap((p) => p.tags))
@@ -199,4 +197,24 @@ export function getProjectById(id: string): ProjectItem | undefined {
 
 export function getFeaturedProject(): ProjectItem {
   return ALL_PROJECTS.find((item) => item.featured) ?? ALL_PROJECTS[0];
+}
+
+export function getCatalogSummary() {
+  const plugins = ALL_PROJECTS.filter((p) => p.primaryCategory === 'Plugins');
+  const availablePlugins = plugins.filter((p) => p.status === 'available').length;
+  const heldPlugins = plugins.filter((p) => p.status === 'held').length;
+  const aiSkills = ALL_PROJECTS.filter((p) => p.primaryCategory === 'AI Skills').length;
+  const aiSkillCategoryCount = ALL_PROJECTS.filter((p) => p.categories.includes('AI Skills')).length;
+  const emptyCategories = CATALOG_CATEGORIES.filter(
+    (cat) => !ALL_PROJECTS.some((p) => p.categories.includes(cat))
+  );
+  return {
+    totalProjects: ALL_PROJECTS.length,
+    pluginCount: plugins.length,
+    availablePluginCount: availablePlugins,
+    heldPluginCount: heldPlugins,
+    aiSkillCount: aiSkills,
+    aiSkillCategoryCount,
+    emptyCategories,
+  };
 }

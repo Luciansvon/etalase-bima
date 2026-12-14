@@ -1,4 +1,5 @@
 import { MascotCat } from './MascotCat';
+import { ALL_PROJECTS } from '../data/projects';
 
 export function BrandMark() {
   return (
@@ -92,10 +93,10 @@ export function CatalogHeaderIllustration() {
         <path d="M222 54 V176 M217 54 H227 M217 176 H227" />
         <path d="M240 192 H332 M240 187 V197 M332 187 V197" />
       </g>
-      <text x="202" y="118" fill="#C13E22" fontFamily="'JetBrains Mono', monospace" fontSize="10">
-        14
+      <text x="202" y="118" fill="#bc400e" fontFamily="'JetBrains Mono', monospace" fontSize="10">
+        {ALL_PROJECTS.length}
       </text>
-      <text x="266" y="204" fill="#C13E22" fontFamily="'JetBrains Mono', monospace" fontSize="10">
+      <text x="266" y="204" fill="#bc400e" fontFamily="'JetBrains Mono', monospace" fontSize="10">
         ARSIP · V2
       </text>
 
@@ -103,6 +104,92 @@ export function CatalogHeaderIllustration() {
       <g transform="translate(20, 12) scale(0.92)">
         <MascotCat pose="inspecting" />
       </g>
+    </svg>
+  );
+}
+
+export function ArchiveDrawerIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`kit-icon ${className}`.trim()}
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="4" width="18" height="16" rx="2" />
+      <path d="M3 10H21 M3 15H21" />
+      <path d="M9.5 7H14.5 M9.5 12.5H14.5 M9.5 17.5H14.5" />
+    </svg>
+  );
+}
+
+export function EmailEnvelopeIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`kit-icon ${className}`.trim()}
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.9"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <rect x="3" y="5" width="18" height="14" rx="2" />
+      <path d="M4 7 12 13 20 7" />
+    </svg>
+  );
+}
+
+export function ProcessConnector({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`process-connector ${className}`.trim()}
+      viewBox="0 0 64 20"
+      fill="none"
+      aria-hidden="true"
+    >
+      <path
+        d="M3 11 C19 4, 41 15, 57 9"
+        stroke="#bc400e"
+        strokeWidth="2"
+        strokeLinecap="round"
+      />
+      <path
+        d="M52 5.5 L59 9 L53.5 14.5"
+        stroke="#15151a"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
+export function DraftingCompassIcon({ className = '' }: { className?: string }) {
+  return (
+    <svg
+      className={`kit-icon ${className}`.trim()}
+      width="20"
+      height="20"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.85"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <circle cx="12" cy="5.5" r="2.2" />
+      <path d="M12 2V3.3 M10.7 7.4 6 21 M13.3 7.4 18 21 M7.5 14.5C10.2 16 13.8 16 16.5 14.5" />
     </svg>
   );
 }

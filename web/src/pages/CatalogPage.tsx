@@ -200,7 +200,7 @@ export function CatalogPage() {
           <div className="catalog-hero-copy">
             <p className="eyebrow">Katalog proyek</p>
             <h1 id="catalog-title">Koleksi<br />Karya <br />Bima.</h1>
-            <p>Plugin SketchUp, skill AI, dan studi desain furnitur dari meja kerja saya.</p>
+            <p>Arsip plugin SketchUp dan skill AI dari meja kerja saya, dilengkapi ruang kategori model 3D, motion graphics, dan desain furnitur yang sedang disiapkan.</p>
           </div>
         </section>
         <section className="catalog-explorer shell" aria-label="Katalog proyek">
@@ -233,19 +233,23 @@ export function CatalogPage() {
                     <span className="cat-count">{categoryCounts.All}</span>
                   </button>
                 </li>
-                {CATALOG_CATEGORIES.map((cat) => (
-                  <li key={cat}>
-                    <button
-                      type="button"
-                      className={`cat-btn ${selectedCategory === cat ? 'is-active' : ''}`}
-                      aria-pressed={selectedCategory === cat}
-                      onClick={() => setSelectedCategory(cat)}
-                    >
-                      <CatalogIcon name={cat} /><span>{labels[cat]}</span>
-                      <span className="cat-count">{categoryCounts[cat]}</span>
-                    </button>
-                  </li>
-                ))}
+                {CATALOG_CATEGORIES.map((cat) => {
+                  const count = categoryCounts[cat] ?? 0;
+                  return (
+                    <li key={cat}>
+                      <button
+                        type="button"
+                        className={`cat-btn ${selectedCategory === cat ? 'is-active' : ''} ${count === 0 ? 'is-soon' : ''}`}
+                        aria-pressed={selectedCategory === cat}
+                        onClick={() => setSelectedCategory(cat)}
+                      >
+                        <CatalogIcon name={cat} />
+                        <span>{labels[cat]}</span>
+                        <span className="cat-count">{count === 0 ? 'Segera' : count}</span>
+                      </button>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
@@ -334,7 +338,7 @@ export function CatalogPage() {
                   <ul>{featuredProject.technologies.map(t => <li key={t}>{t}</li>)}</ul>
                   <div className="actions">
                     {featuredProject.downloadUrl && <a className="ink-link" href={featuredProject.downloadUrl}>Unduh RBZ</a>}
-                    <button type="button" className="btn btn-primary" onClick={() => setActiveProject(featuredProject)}>Lihat Detail →</button>
+                    <button type="button" className="btn btn-primary" onClick={() => setActiveProject(featuredProject)}>Lihat Detail</button>
                   </div>
                 </div>
               </article>
@@ -372,9 +376,25 @@ export function CatalogPage() {
             )}
             {results.length === 0 ? (
               <div className="catalog-empty" role="status">
-                <h2>Tidak ada proyek yang cocok</h2>
-                <p>Coba kata lain atau hapus salah satu filter.</p>
-                <button type="button" className="btn btn-primary" onClick={resetAllFilters}>Hapus filter dan pencarian</button>
+                {selectedCategory !== 'All' &&
+                categoryCounts[selectedCategory] === 0 &&
+                !searchQuery.trim() &&
+                selectedStatus === 'all' &&
+                selectedType === 'all' &&
+                selectedTech === 'all' &&
+                selectedTag === 'all' ? (
+                  <>
+                    <h2>Kategori {labels[selectedCategory]} belum memiliki proyek</h2>
+                    <p>Belum ada karya yang dipublikasikan di kategori ini. Proyek nyata akan ditambahkan setelah selesai dirapikan dan diuji.</p>
+                    <button type="button" className="btn btn-primary" onClick={resetAllFilters}>Lihat semua {ALL_PROJECTS.length} proyek</button>
+                  </>
+                ) : (
+                  <>
+                    <h2>Tidak ada proyek yang cocok</h2>
+                    <p>Coba kata lain atau hapus salah satu filter.</p>
+                    <button type="button" className="btn btn-primary" onClick={resetAllFilters}>Hapus filter dan pencarian</button>
+                  </>
+                )}
               </div>
             ) : (
               <ul key={`${page}-${sortBy}-${viewMode}-${selectedCategory}`} className={`catalog-cards is-${viewMode}`}>
@@ -392,7 +412,7 @@ export function CatalogPage() {
                           {project.downloadUrl ? (
                             <a href={project.downloadUrl} aria-label={`Unduh ${project.name} versi ${project.version}`}>Unduh RBZ · v{project.version}</a>
                           ) : project.status === 'held' ? <span>Unduhan ditahan</span> : (
-                            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repositori ↗</a>
+                            <a href={project.repoUrl} target="_blank" rel="noopener noreferrer">Repositori</a>
                           )}
                           <button className="detail" type="button" aria-label={`Lihat detail ${project.name}`}
                             onClick={() => setActiveProject(project)}>→</button>
