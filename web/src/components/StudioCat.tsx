@@ -89,7 +89,7 @@ export function StudioCat({ panel, lamp = false }: { panel: keyof typeof poses; 
           <clipPath id="tail"><path d="M1006 435L1004 399Q1011 352 1066 353Q1104 355 1104 390Q1102 408 1080 408Q1042 392 1043 436Z" /></clipPath>
         </defs>
         <g clipPath="url(#ear-rim)">
-          <path d={pose.ear} fill="#fcf3e6" />
+          <path d={pose.ear} fill="#f8f9fb" />
           <path fill="url(#fur)" d={panel === 'desk'
             ? 'M941 245L956 237L986 257L1000 301L980 303Z'
             : 'M454 179L459 162L470 147L482 142L486 146L461 181Z'} />
@@ -99,7 +99,7 @@ export function StudioCat({ panel, lamp = false }: { panel: keyof typeof poses; 
         </g>
         {panel === 'desk' && (
           <g>
-            <path fill="#fcf3e6" d="M1009 430L1005 401Q1012 347 1067 352L1094 352 1105 379 1104 406 1052 409 1043 423 1035 428Z" />
+            <path fill="#f8f9fb" d="M1009 430L1005 401Q1012 347 1067 352L1094 352 1105 379 1104 406 1052 409 1043 423 1035 428Z" />
             <g className="cat-tail" transform-origin="1024px 425px">
               <g clipPath="url(#tail)"><use href={original} /></g>
             </g>
@@ -111,12 +111,12 @@ export function StudioCat({ panel, lamp = false }: { panel: keyof typeof poses; 
         <g ref={gaze} className="cat-gaze">
           {pose.eyes.map(([x,y,r,h,w])=>(
             <g key={x} transform={`translate(${x} ${y}) rotate(${r})`}>
-              <rect className="cat-eye" x={-w/2} y={-h/2} width={w} height={h} rx={w/2} fill="#fff8ed" stroke="#1e1919" strokeWidth="1.2" />
+              <rect className="cat-eye" x={-w/2} y={-h/2} width={w} height={h} rx={w/2} fill="#ffffff" stroke="#0f172a" strokeWidth="1.2" />
             </g>
           ))}
         </g>
         <g transform={pose.heart}>
-          <path className="cat-heart" opacity="0" fill="#ef5417" stroke="#70250c" strokeWidth="1.4"
+          <path className="cat-heart" opacity="0" fill="#2563eb" stroke="#1e3a8a" strokeWidth="1.4"
             d="M0 11C-30-5-9-21 0-9C10-21 29-5 0 11Z" />
         </g>
       </Artwork>

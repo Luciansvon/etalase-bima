@@ -103,7 +103,7 @@ export function ChairNightstandExplodedSvg() {
           <text x="254" y="352" fill="#C13E22" fontFamily="'JetBrains Mono', monospace" fontSize="11.5">
             480 mm · kayu solid
           </text>
-          <text x="398" y="102" fill="#292C30" fontFamily="'Caveat', cursive" fontSize="19" fontWeight="700">
+          <text x="398" y="102" fill="#292C30" fontFamily="'Space Grotesk', sans-serif" fontSize="19" fontWeight="700">
             {mode === 'exploded'
               ? '7 titik kunci knock-down'
               : mode === 'nightstand'

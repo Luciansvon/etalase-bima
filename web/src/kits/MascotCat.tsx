@@ -30,12 +30,12 @@ export function MascotCat({
   className = '',
   ...rest
 }: MascotCatProps) {
-  const fur = darkSurface ? '#1B1E21' : '#292C30';
-  const outline = darkSurface ? '#F4EFE5' : '#292C30';
-  const cream = '#F4EFE5';
-  const overalls = '#E5D3B3';
-  const orange = '#E85D3F';
-  const goggleRim = '#D6A15C';
+  const fur = darkSurface ? '#0f172a' : '#1e293b';
+  const outline = darkSurface ? '#f8f9fb' : '#0f172a';
+  const cream = '#ffffff';
+  const overalls = '#cbd5e1';
+  const orange = '#2563eb';
+  const goggleRim = '#64748b';
 
   const isSleeping = pose === 'sleeping';
 
@@ -351,7 +351,7 @@ export function MascotCat({
       </g>
 
       {isSleeping && (
-        <g className="mascot-zzz" fill={orange} fontFamily="'Caveat', cursive" fontWeight="700">
+        <g className="mascot-zzz" fill={orange} fontFamily="'Space Grotesk', sans-serif" fontWeight="700">
           <text x="164" y="128" fontSize="22">z</text>
           <text x="180" y="110" fontSize="26">z</text>
           <text x="198" y="90" fontSize="30">Z</text>

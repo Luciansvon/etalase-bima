@@ -113,7 +113,7 @@ export function OpeningWorkbenchSvg() {
             strokeWidth="1.4"
           />
           {/* Handwritten margin note */}
-          <text x="412" y="405" fill="#C13E22" fontFamily="'Caveat', cursive" fontSize="18" fontWeight="700">
+          <text x="412" y="405" fill="#C13E22" fontFamily="'Space Grotesk', sans-serif" fontSize="18" fontWeight="700">
             rev 04 · cek sambungan!
           </text>
         </g>
@@ -310,7 +310,7 @@ export function TurntableWireframeSvg() {
       </g>
 
       {/* Technical annotations */}
-      <text x="372" y="154" fill="#C13E22" fontFamily="'Caveat', cursive" fontSize="19" fontWeight="700">
+      <text x="372" y="154" fill="#C13E22" fontFamily="'Space Grotesk', sans-serif" fontSize="19" fontWeight="700">
         ease-out cubic
       </text>
       <text x="116" y="72" fill="#4E535A" fontFamily="'JetBrains Mono', monospace" fontSize="11">

@@ -1,19 +1,19 @@
 :root {
-  /* Studio paper and ink */
-  --paper-cream: #fdf7ef;
-  --paper-card: #ebe4d6;
-  --paper-bright: #f9f5ec;
-  --ink-charcoal: #15151a;
-  --ink-muted: #4e535a;
-  --accent-orange: #de5016;
-  --accent-orange-aa: #bc400e;
-  --accent-orange-dark: #f2846b;  /* Text accents on dark charcoal (5.54:1) */
-  --cream-muted-on-dark: #b8b2a6; /* Muted body on dark charcoal (6.65:1) */
+  /* Studio Blueprint CAD palette */
+  --paper-cream: #f8f9fb;
+  --paper-card: #e8edf5;
+  --paper-bright: #ffffff;
+  --ink-charcoal: #0f172a;
+  --ink-muted: #475569;
+  --accent-orange: #2563eb;
+  --accent-orange-aa: #1d4ed8;
+  --accent-orange-dark: #60a5fa;
+  --cream-muted-on-dark: #cbd5e1;
 
   /* Typography */
-  --font-display: 'Times New Roman', Georgia, serif;
-  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-hand: 'Caveat', cursive;
+  --font-display: 'Space Grotesk', system-ui, sans-serif;
+  --font-body: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-hand: 'Space Grotesk', system-ui, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
 
   /* Golden Ratio Proportions */
@@ -21,13 +21,13 @@
   --ratio-minor: 38.2%;
   --ratio-major: 61.8%;
 
-  /* Radii & Workshop Ink Elevation */
+  /* Radii & Clean Studio Elevation */
   --radius-sm: 4px;
   --radius-md: 10px;
   --radius-lg: 16px;
   --border-ink: 1.5px solid var(--ink-charcoal);
-  --border-soft: 1px solid rgba(41, 44, 48, 0.22);
-  --shadow-paper: 0 9px 36px #20170824;
+  --border-soft: 1px solid rgba(15, 23, 42, 0.14);
+  --shadow-paper: 0 8px 28px rgba(15, 23, 42, 0.08);
   --shadow-paper-lg: 6px 6px 0 var(--ink-charcoal);
   --shell-max: 1280px;
 }
@@ -52,8 +52,8 @@ body {
   margin: 0;
   min-height: 100dvh;
   background-color: var(--paper-cream);
-  background-image: url('../art/paper-grain.svg');
-  background-repeat: repeat;
+  background-image: radial-gradient(rgba(148, 163, 184, 0.28) 1px, transparent 1px);
+  background-size: 24px 24px;
   color: var(--ink-charcoal);
   overflow-x: clip;
 }

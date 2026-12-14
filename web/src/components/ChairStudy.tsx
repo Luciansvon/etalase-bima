@@ -12,22 +12,22 @@ export function ChairStudy() {
         <Artwork panel="chair" label="Ilustrasi kursi kayu dengan dudukan berlapis kain." />
         {angle !== null && (
           <svg className="study-sketch" viewBox="0 0 300 270" aria-label={`Sketsa samping kursi, sudut sandaran ${angle} derajat`} role="img">
-            <g fill="none" stroke="#42372b" strokeWidth="1.7" strokeLinejoin="round">
+            <g fill="none" stroke="#1e293b" strokeWidth="1.7" strokeLinejoin="round">
               <path d="M35 240H271M202 246V22M45 140H256" opacity=".45" strokeDasharray="6 4" />
-              <g fill="#efcc98">
+              <g fill="#cbd5e1">
                 <path d="M82 151 70 239H59L69 150M197 148 217 239H228L212 147Z" />
                 <path d="M62 138H212V154H62Z" />
-                <path d="M66 138Q52 117 80 117H182Q199 117 198 138Z" fill="#f9eada" />
+                <path d="M66 138Q52 117 80 117H182Q199 117 198 138Z" fill="#ffffff" />
               </g>
               <g transform={`rotate(${tilt} 202 140)`}>
-                <path d="M196 140V28Q196 20 209 24V140Z" fill="#efcc98" />
-                <rect x="177" y="24" width="19" height="92" rx="7" fill="#f9eada" />
-                <path d="M202 16V140" stroke="#bc400e" strokeDasharray="4 3" />
+                <path d="M196 140V28Q196 20 209 24V140Z" fill="#cbd5e1" />
+                <rect x="177" y="24" width="19" height="92" rx="7" fill="#ffffff" />
+                <path d="M202 16V140" stroke="#1d4ed8" strokeDasharray="4 3" />
               </g>
-              <path d={`M147 140A55 55 0 0 1 ${202 + 55 * Math.sin(rad)} ${140 - 55 * Math.cos(rad)}`} stroke="#bc400e" strokeWidth="3" />
-              <circle cx="202" cy="140" r="5" fill="#ed6a19" />
+              <path d={`M147 140A55 55 0 0 1 ${202 + 55 * Math.sin(rad)} ${140 - 55 * Math.cos(rad)}`} stroke="#1d4ed8" strokeWidth="3" />
+              <circle cx="202" cy="140" r="5" fill="#2563eb" />
             </g>
-            <text x="89" y="86" fill="#a5380b" fontSize="27" fontStyle="italic">{angle}°</text>
+            <text x="89" y="86" fill="#1d4ed8" fontSize="27" fontFamily="var(--font-mono)" fontWeight="600">{angle}°</text>
           </svg>
         )}
       </div>
